@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一步一步資料結構</title>
 <meta name="description" content="照輔大資料結構課的規定，一步一步看堆積、二元搜尋樹和 Quicksort 怎麼運作。">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <header>
-  <h1>一步一步資料結構</h1>
+  <div class="title-row">
+    <h1>一步一步資料結構</h1>
+    <button id="help-btn" aria-expanded="false" aria-controls="help">使用教學</button>
+  </div>
   <p class="sub">照課堂規定：空樹高度 0、BST 重複的鍵放右邊、刪除用右子樹最小值、Quicksort 樞紐取中間。</p>
   <nav role="tablist">
     <button role="tab" data-tab="heap" aria-selected="true">堆積</button>
@@ -19,6 +22,31 @@
 </header>
 
 <main>
+  <section id="help" class="help" hidden aria-label="使用教學">
+    <div class="help-head">
+      <h2>怎麼用</h2>
+      <button id="help-close" class="ghost" aria-label="關閉使用教學">✕</button>
+    </div>
+    <ol>
+      <li><b>選主題</b>：上方分頁切換堆積、二元搜尋樹、Quicksort。</li>
+      <li><b>輸入數字</b>：用空白或逗號分開，再按旁邊的按鈕。輸入錯了會用紅字提示。</li>
+      <li><b>看動畫</b>：按下按鈕後會自動播放。想慢慢看就按「暫停」，再用「上一步」「下一步」，或鍵盤 ← →。</li>
+      <li><b>看說明</b>：動畫下方那句話說明這一步在做什麼。速度可以選慢、中、快。</li>
+      <li><b>看顏色</b>：<span class="chip c-hi">紅色</span>正在比較或對調，<span class="chip c-ok">綠色</span>已經完成或站定，<span class="chip c-off">灰色</span>已取出或不在這次範圍。</li>
+    </ol>
+    <div class="tip" data-tip="heap">
+      <p><b>堆積建議先試</b>：按「講義範例」載入 [30, 18, 25, 3, 7, 9, 12]，再按 removeMax，注意往下沉時是跟哪一個孩子換。</p>
+      <button class="primary" data-try="heap">試試看</button>
+    </div>
+    <div class="tip" data-tip="bst" hidden>
+      <p><b>二元搜尋樹建議先試</b>：在「鍵」輸入 24 按 remove。24 有兩個孩子，看右子樹最小的 32 怎麼來替補。</p>
+      <button class="primary" data-try="bst">試試看</button>
+    </div>
+    <div class="tip" data-tip="quick" hidden>
+      <p><b>Quicksort 建議先試</b>：直接按「開始排序」。格子上方的 l、r 是兩個指標，虛線框是樞紐。第 3 輪 l、r 交會時，程式還是會先對調一次。</p>
+      <button class="primary" data-try="quick">試試看</button>
+    </div>
+  </section>
   <section id="heap" class="panel" role="tabpanel">
     <div class="controls">
       <label>數字 <input id="heap-input" value="1 5 7 4 2 6 3" aria-label="堆積的數字，用空白或逗號分開"></label>
@@ -67,7 +95,7 @@
   <p>依《資料結構》課程講義 Ch05、Ch07 的程式寫成。鍵盤 ← → 切換步驟，空白鍵播放。</p>
 </footer>
 
-<script src="js/algorithms.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/algorithms.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

@@ -263,6 +263,36 @@
     else if (e.key === ' ') { e.preventDefault(); p.toggle(); }
   });
 
+  // ---------- 使用教學 ----------
+  const help = $('help'), helpBtn = $('help-btn');
+  function setHelp(open) {
+    help.hidden = !open;
+    helpBtn.setAttribute('aria-expanded', open);
+    helpBtn.textContent = open ? '收起教學' : '使用教學';
+    if (!open) { try { localStorage.setItem('ds-help-seen', '1'); } catch (e) { /* 無痕模式存不了，沒關係 */ } }
+  }
+  function syncTip() {
+    document.querySelectorAll('.help .tip').forEach((t) => { t.hidden = t.dataset.tip !== active; });
+  }
+  helpBtn.addEventListener('click', () => setHelp(help.hidden));
+  $('help-close').addEventListener('click', () => setHelp(false));
+  document.querySelectorAll('nav button').forEach((btn) => btn.addEventListener('click', syncTip));
+  document.querySelectorAll('[data-try]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.try;
+      setHelp(false);
+      if (t === 'heap') { $('heap-example').click(); $('heap-remove').click(); }
+      if (t === 'bst') {
+        $('bst-input').value = '37 24 42 7 32 40 42 2 35 120';
+        $('bst-build').click();
+        $('bst-x').value = '24';
+        $('bst-remove').click();
+      }
+      if (t === 'quick') { $('quick-input').value = '72 6 57 88 60 42 83 73 48 85'; $('quick-run').click(); }
+      document.querySelector(`.player[data-for="${t}"]`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
   // ---------- 初始畫面 ----------
   heapData = [30, 18, 25, 3, 7, 9, 12];
   heapShow('講義 Ch05-C §8.4 的堆積 [30, 18, 25, 3, 7, 9, 12]。按 removeMax 看最大值怎麼取出。');
@@ -271,4 +301,8 @@
   quickIdle([72, 6, 57, 88, 60, 42, 83, 73, 48, 85], '講義課本圖 7.14 的資料。按「開始排序」，正確答案是比較 35 次、遞迴最深 4 層。');
   const hash = location.hash.slice(1);
   if (players[hash]) document.querySelector(`nav button[data-tab="${hash}"]`).click();
+  syncTip();
+  let seen = false;
+  try { seen = localStorage.getItem('ds-help-seen') === '1'; } catch (e) { /* 同上 */ }
+  if (!seen) setHelp(true);   // 第一次來的人自動打開教學
 })();
