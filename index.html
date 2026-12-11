@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一步一步資料結構</title>
+<meta name="description" content="照輔大資料結構課的規定，一步一步看堆積、二元搜尋樹和 Quicksort 怎麼運作。">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<header>
+  <h1>一步一步資料結構</h1>
+  <p class="sub">照課堂規定：空樹高度 0、BST 重複的鍵放右邊、刪除用右子樹最小值、Quicksort 樞紐取中間。</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="heap" aria-selected="true">堆積</button>
+    <button role="tab" data-tab="bst" aria-selected="false">二元搜尋樹</button>
+    <button role="tab" data-tab="quick" aria-selected="false">Quicksort</button>
+  </nav>
+</header>
+
+<main>
+  <section id="heap" class="panel" role="tabpanel">
+    <div class="controls">
+      <label>數字 <input id="heap-input" value="1 5 7 4 2 6 3" aria-label="堆積的數字，用空白或逗號分開"></label>
+      <button id="heap-build">buildHeap</button>
+      <span class="sep"></span>
+      <label>新增 <input id="heap-x" class="short" value="40" aria-label="要插入的數字"></label>
+      <button id="heap-insert">insert</button>
+      <button id="heap-remove">removeMax</button>
+      <button id="heap-example" class="ghost">講義範例</button>
+    </div>
+    <p class="error" id="heap-error" role="alert"></p>
+    <div class="stage"><svg id="heap-svg" class="tree"></svg></div>
+    <div class="array" id="heap-array"></div>
+    <div class="player" data-for="heap"></div>
+  </section>
+
+  <section id="bst" class="panel" role="tabpanel" hidden>
+    <div class="controls">
+      <label>依序插入 <input id="bst-input" value="37 24 42 7 32 40 42 2 35 120" aria-label="依序插入的數字"></label>
+      <button id="bst-build">建立</button>
+      <span class="sep"></span>
+      <label>鍵 <input id="bst-x" class="short" value="24" aria-label="要插入或刪除的鍵"></label>
+      <button id="bst-insert">insert</button>
+      <button id="bst-remove">remove</button>
+    </div>
+    <p class="error" id="bst-error" role="alert"></p>
+    <div class="stage"><svg id="bst-svg" class="tree"></svg></div>
+    <p class="stats" id="bst-stats"></p>
+    <div class="player" data-for="bst"></div>
+  </section>
+
+  <section id="quick" class="panel" role="tabpanel" hidden>
+    <div class="controls">
+      <label>數字 <input id="quick-input" value="72 6 57 88 60 42 83 73 48 85" aria-label="要排序的數字"></label>
+      <button id="quick-run">開始排序</button>
+      <button id="quick-random" class="ghost">隨機</button>
+    </div>
+    <p class="error" id="quick-error" role="alert"></p>
+    <div class="array big" id="quick-array"></div>
+    <p class="stats" id="quick-stats"></p>
+    <div class="player" data-for="quick"></div>
+  </section>
+</main>
+
+<footer>
+  <p>依《資料結構》課程講義 Ch05、Ch07 的程式寫成。鍵盤 ← → 切換步驟，空白鍵播放。</p>
+</footer>
+
+<script src="js/algorithms.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
