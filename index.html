@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一步一步資料結構</title>
-<meta name="description" content="照輔大資料結構課的規定，一步一步看堆積、二元搜尋樹和 Quicksort 怎麼運作。">
-<link rel="stylesheet" href="css/style.css?v=4">
+<meta name="description" content="給想學資料結構的人：輸入自己的數字，一步一步看堆積、二元搜尋樹和 Quicksort 怎麼運作。">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <header>
@@ -13,7 +13,7 @@
     <h1>一步一步資料結構</h1>
     <button id="help-btn" aria-expanded="false" aria-controls="help">使用教學</button>
   </div>
-  <p class="sub">照課堂規定：空樹高度 0、BST 重複的鍵放右邊、刪除用右子樹最小值、Quicksort 樞紐取中間。</p>
+  <p class="sub">給想學資料結構的人：輸入自己的數字，一步一步看它怎麼變。</p>
   <nav role="tablist">
     <button role="tab" data-tab="heap" aria-selected="true">堆積</button>
     <button role="tab" data-tab="bst" aria-selected="false">二元搜尋樹</button>
@@ -35,7 +35,7 @@
       <li><b>看顏色</b>：<span class="chip c-hi">紅色</span>正在比較或對調，<span class="chip c-ok">綠色</span>已經完成或站定，<span class="chip c-off">灰色</span>已取出或不在這次範圍。</li>
     </ol>
     <div class="tip" data-tip="heap">
-      <p><b>堆積建議先試</b>：按「講義範例」載入 [30, 18, 25, 3, 7, 9, 12]，再按 removeMax，注意往下沉時是跟哪一個孩子換。</p>
+      <p><b>堆積建議先試</b>：按「載入範例」放進 [30, 18, 25, 3, 7, 9, 12]，再按 removeMax，注意往下沉時是跟哪一個孩子換。</p>
       <button class="primary" data-try="heap">試試看</button>
     </div>
     <div class="tip" data-tip="bst" hidden>
@@ -43,11 +43,20 @@
       <button class="primary" data-try="bst">試試看</button>
     </div>
     <div class="tip" data-tip="quick" hidden>
-      <p><b>Quicksort 建議先試</b>：直接按「開始排序」。格子上方的 l、r 是兩個指標，虛線框是樞紐。第 3 輪 l、r 交會時，程式還是會先對調一次。</p>
+      <p><b>Quicksort 建議先試</b>：直接按「開始排序」。格子上方的 l、r 是兩個指標，虛線框是樞紐。第 3 輪 l、r 交會時，這個寫法還是會先對調一次，再換回來。</p>
       <button class="primary" data-try="quick">試試看</button>
     </div>
   </section>
   <section id="heap" class="panel" role="tabpanel">
+    <details class="intro" open>
+      <summary>什麼是堆積（heap）？</summary>
+      <dl>
+        <dt>是什麼</dt><dd>一棵由上到下、由左到右填滿的二元樹。每個父節點都不比孩子小，所以最大值一定在最上面。</dd>
+        <dt>用在哪</dt><dd>需要一直拿出最大或最優先的那一個，例如優先佇列、堆積排序。</dd>
+        <dt>按鈕</dt><dd>buildHeap 把數字整理成堆積，insert 新增一個數字，removeMax 取出最大值。</dd>
+        <dt>本站規則</dt><dd>使用最大堆積，陣列位置從 0 開始。有些教材用最小堆積，大小方向相反。</dd>
+      </dl>
+    </details>
     <div class="controls">
       <label>數字 <input id="heap-input" value="1 5 7 4 2 6 3" aria-label="堆積的數字，用空白或逗號分開"></label>
       <button id="heap-build">buildHeap</button>
@@ -55,7 +64,7 @@
       <label>新增 <input id="heap-x" class="short" value="40" aria-label="要插入的數字"></label>
       <button id="heap-insert">insert</button>
       <button id="heap-remove">removeMax</button>
-      <button id="heap-example" class="ghost">講義範例</button>
+      <button id="heap-example" class="ghost">載入範例</button>
     </div>
     <p class="error" id="heap-error" role="alert"></p>
     <div class="stage"><svg id="heap-svg" class="tree"></svg></div>
@@ -64,6 +73,15 @@
   </section>
 
   <section id="bst" class="panel" role="tabpanel" hidden>
+    <details class="intro" open>
+      <summary>什麼是二元搜尋樹（BST）？</summary>
+      <dl>
+        <dt>是什麼</dt><dd>每個節點的左邊都比它小，右邊都不比它小。節點裡用來比大小的數字叫做「鍵」。</dd>
+        <dt>用在哪</dt><dd>需要常常查找、新增、刪除，又要保持順序的資料。每比一次就往一邊走，通常不用全部看過。</dd>
+        <dt>按鈕</dt><dd>「建立」依序放進全部數字，insert 新增一個鍵，remove 刪除一個鍵。</dd>
+        <dt>本站規則</dt><dd>重複的鍵放右邊；刪除有兩個孩子的節點時，用右子樹最小值替補；空樹高度是 0，只有根是 1。有些教材的定義不同。</dd>
+      </dl>
+    </details>
     <div class="controls">
       <label>依序插入 <input id="bst-input" value="37 24 42 7 32 40 42 2 35 120" aria-label="依序插入的數字"></label>
       <button id="bst-build">建立</button>
@@ -79,6 +97,14 @@
   </section>
 
   <section id="quick" class="panel" role="tabpanel" hidden>
+    <details class="intro" open>
+      <summary>什麼是 Quicksort（快速排序）？</summary>
+      <dl>
+        <dt>是什麼</dt><dd>選一個數當「樞紐」，把小的換到左邊、大的換到右邊，樞紐就站定了。左右兩邊再各做一次，直到全部排好。</dd>
+        <dt>用在哪</dt><dd>排序大量資料。平均速度很快，不少程式語言的內建排序用的是它的改良版。</dd>
+        <dt>本站規則</dt><dd>樞紐取中間位置。有些教材取第一個或最後一個，過程和比較次數會不一樣。</dd>
+      </dl>
+    </details>
     <div class="controls">
       <label>數字 <input id="quick-input" value="72 6 57 88 60 42 83 73 48 85" aria-label="要排序的數字"></label>
       <button id="quick-run">開始排序</button>
@@ -92,10 +118,10 @@
 </main>
 
 <footer>
-  <p>依《資料結構》課程講義 Ch05、Ch07 的程式寫成。鍵盤 ← → 切換步驟，空白鍵播放。</p>
+  <p>不同教材的規則可能不一樣，本站採用的規則寫在每個主題的簡介裡。鍵盤 ← → 切換步驟，空白鍵播放。</p>
 </footer>
 
-<script src="js/algorithms.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/algorithms.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

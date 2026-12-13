@@ -1,5 +1,5 @@
 // 演算法：每個操作都先算出全部步驟（快照），畫面只負責一步一步播放。
-// 規則照資料結構課講義：最大堆積、BST 重複的鍵放右邊、Quicksort 樞紐取中間位置。
+// 採用的規則：最大堆積、BST 重複的鍵放右邊、Quicksort 樞紐取中間位置。
 (function (root) {
   'use strict';
 
@@ -17,7 +17,7 @@
     return st;
   }
 
-  // 講義 siftDown：跟「較大」的孩子比；不比孩子小（>=）就停。
+  // siftDown（往下沉）：跟「較大」的孩子比；不比孩子小（>=）就停。
   function siftDown(st, pos) {
     const a = st.a;
     while (pos < Math.floor(st.n / 2)) {
@@ -84,7 +84,7 @@
     const st = heapRecorder(arr, arr.length);
     const start = Math.floor(st.n / 2) - 1;
     st.snap(start >= 0
-      ? `buildHeap：從最後一個內部節點（位置 ${start}）往回，每個都做 siftDown。`
+      ? `buildHeap：從最後一個內部節點（位置 ${start}）往回，每個都往下沉（siftDown）。`
       : '元素不到 2 個，本來就是堆積。', []);
     for (let i = start; i >= 0; i--) {
       st.snap(`處理位置 ${i}（${st.a[i]}）。`, [i]);
@@ -182,7 +182,7 @@
     return t;
   }
 
-  // ================= Quicksort（講義版本：樞紐取中間，比較次數照 Sorts.java 算） =================
+  // ================= Quicksort（樞紐取中間位置；l、r 每移動一次算比較一次） =================
   function quickSort(arr) {
     const a = arr.slice();
     const st = { compares: 0, swaps: 0, depth: 0, maxDepth: 0, steps: [], fixed: new Set() };

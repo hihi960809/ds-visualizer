@@ -87,6 +87,11 @@ svg .empty { fill: var(--muted); font-size: 15px; text-anchor: middle; }
 .c-ok { background: var(--ok); border-color: var(--ok-line); color: var(--ok-text); }
 .c-off { background: var(--off); border-color: var(--line); color: var(--off-text); }
 @media (max-width: 600px) { .help .tip { flex-direction: column; align-items: stretch; } }
+.intro { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 16px; margin-bottom: 12px; font-size: 14px; }
+.intro summary { cursor: pointer; font-size: 15px; font-weight: 600; }
+.intro dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 6px 0 4px; }
+.intro dt { color: var(--muted); }
+.intro dd { margin: 0; }
 footer { color: var(--muted); font-size: 13px; padding-bottom: 32px; }
 @media (max-width: 600px) {
   .controls label { width: 100%; white-space: nowrap; }

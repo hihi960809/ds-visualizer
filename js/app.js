@@ -148,7 +148,7 @@
   $('heap-example').addEventListener('click', () => {
     showError('heap-error');
     heapData = [30, 18, 25, 3, 7, 9, 12];
-    heapShow('講義 Ch05-C §8.4 的堆積 [30, 18, 25, 3, 7, 9, 12]。按 removeMax 看最大值怎麼取出。');
+    heapShow('範例堆積 [30, 18, 25, 3, 7, 9, 12]。按 removeMax 看最大值怎麼取出。');
   });
 
   // ---------- 二元搜尋樹 ----------
@@ -256,7 +256,7 @@
     });
   });
   document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (['INPUT', 'SELECT', 'SUMMARY'].includes(e.target.tagName)) return;
     const p = players[active];
     if (e.key === 'ArrowRight') { p.stop(); p.go(p.k + 1); }
     else if (e.key === 'ArrowLeft') { p.stop(); p.go(p.k - 1); }
@@ -295,10 +295,10 @@
 
   // ---------- 初始畫面 ----------
   heapData = [30, 18, 25, 3, 7, 9, 12];
-  heapShow('講義 Ch05-C §8.4 的堆積 [30, 18, 25, 3, 7, 9, 12]。按 removeMax 看最大值怎麼取出。');
+  heapShow('範例堆積 [30, 18, 25, 3, 7, 9, 12]。按 removeMax 看最大值怎麼取出。');
   bstData = DS.bstFromKeys([37, 24, 42, 7, 32, 40, 42, 2, 35, 120]);
-  bstShow('講義課本圖 5.15 的樹。試試 remove 24：要刪的節點有兩個孩子，替補的 32 自己還有右孩子。');
-  quickIdle([72, 6, 57, 88, 60, 42, 83, 73, 48, 85], '講義課本圖 7.14 的資料。按「開始排序」，正確答案是比較 35 次、遞迴最深 4 層。');
+  bstShow('範例樹。試試 remove 24：要刪的節點有兩個孩子，替補的 32 自己還有右孩子。');
+  quickIdle([72, 6, 57, 88, 60, 42, 83, 73, 48, 85], '範例資料。按「開始排序」，看樞紐怎麼把數字分成兩邊。');
   const hash = location.hash.slice(1);
   if (players[hash]) document.querySelector(`nav button[data-tab="${hash}"]`).click();
   syncTip();
